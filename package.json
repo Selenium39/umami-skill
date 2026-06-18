@@ -1,0 +1,20 @@
+{
+  "name": "umami-skill",
+  "version": "1.0.0",
+  "description": "Cursor Skill for analyzing Umami website traffic",
+  "type": "module",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "cli": "node scripts/umami-cli.mjs"
+  },
+  "bin": {
+    "umami-cli": "./scripts/umami-cli.mjs"
+  },
+  "dependencies": {
+    "@umami/api-client": "^0.80.0",
+    "dotenv": "^16.4.5"
+  },
+  "license": "MIT"
+}
