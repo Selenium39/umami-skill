@@ -13,7 +13,6 @@
     "umami-cli": "./scripts/umami-cli.mjs"
   },
   "dependencies": {
-    "@umami/api-client": "^0.80.0",
     "dotenv": "^16.4.5"
   },
   "license": "MIT"

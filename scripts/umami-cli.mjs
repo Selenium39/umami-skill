@@ -3,7 +3,7 @@
 import { config } from 'dotenv';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { UmamiApiClient } from '@umami/api-client';
+import { UmamiClient } from './umami-client.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 config({ path: resolve(__dirname, '..', '.env') });
@@ -91,12 +91,9 @@ async function createClient() {
   const apiEndpoint = requireEnv('UMAMI_API_CLIENT_ENDPOINT');
   const username = requireEnv('UMAMI_USERNAME');
   const password = requireEnv('UMAMI_PASSWORD');
-  const secret = process.env.UMAMI_API_CLIENT_SECRET;
+  const apiKey = process.env.UMAMI_API_KEY;
 
-  const client = new UmamiApiClient({
-    apiEndpoint,
-    ...(secret ? { secret } : {}),
-  });
+  const client = new UmamiClient({ apiEndpoint, apiKey });
   const login = await client.login(username, password);
 
   if (!login.ok) {
@@ -104,7 +101,7 @@ async function createClient() {
   }
 
   if (login.data?.token) {
-    client.authToken = login.data.token;
+    client.setToken(login.data.token);
   } else {
     fail('Umami login succeeded but no token was returned.', login.data);
   }
